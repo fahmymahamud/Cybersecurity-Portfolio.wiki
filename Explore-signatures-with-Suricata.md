@@ -311,3 +311,39 @@ jq "select(.flow_id==X)" /var/log/suricata/eve.json
 
 In cybersecurity, network traffic flows help analysts understand the behavior of network traffic to identify and analyze threats. Suricata assigns a unique flow_id to each network flow. All logs from a network flow share the same flow_id. This makes the flow_id field a useful field for correlating network traffic that belongs to the same network flows.
 
+-----
+
+## Summary
+
+The document provides an overview of exploring Suricata, a network intrusion detection and prevention system. It explains the purpose of Suricata, how rules (or signatures) are structured, and the process of creating and testing custom rules. The lab workflow involves examining a custom rule, running Suricata against sample traffic, and analyzing the generated logs (`fast.log` and `eve.json`). Task 1 focuses on understanding rule composition, Task 2 on triggering rules and verifying alerts, and Task 3 on examining detailed JSON logs for deeper analysis.
+
+---
+
+## Key Takeaways
+
+- **Suricata Basics**
+  - Monitors network traffic and applies rules to packets.
+  - Rules consist of three parts: action, header, and options.
+
+- **Rule Actions**
+  - `alert` → generates alerts when conditions are met.
+  - `drop` → blocks traffic silently but logs an alert.
+  - `reject` → blocks traffic and sends a reset notification.
+  - `pass` → allows traffic, overriding other rules.
+
+- **Rule Structure**
+  - Header defines protocol, source/destination, and traffic direction.
+  - Options refine detection (e.g., `msg`, `flow`, `content`, `sid`, `rev`).
+
+- **Hands-On Workflow**
+  - Task 1: Examine rule composition in `custom.rules`.
+  - Task 2: Run Suricata with `sample.pcap` to trigger alerts.
+  - Task 3: Analyze logs in `fast.log` (summary) and `eve.json` (detailed JSON).
+
+- **Logs**
+  - `fast.log` → quick summary of triggered alerts.
+  - `eve.json` → detailed event data, useful for deeper analysis and correlation.
+
+- **Practical Use**
+  - Custom rules allow analysts to tailor detection to specific traffic.
+  - Suricata’s logging provides both quick checks and detailed forensic data.
