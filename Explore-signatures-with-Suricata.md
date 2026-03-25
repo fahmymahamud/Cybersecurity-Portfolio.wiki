@@ -259,52 +259,55 @@ In this task, you must examine the additional output that Suricata generates in 
 
 As previously mentioned, this file is located in the /var/log/suricata/ directory.
 
-The eve.json file is the standard and main Suricata log file and contains a lot more data than the fast.log file. This data is stored in a JSON format, which makes it much more useful for analysis and processing by other applications.
+The eve.json file is the standard and main Suricata log file and contains a lot more data than the fast.log file. This data is stored in a **JSON format**, which makes it much more useful for analysis and processing by other applications.
 
-Use the cat command to display the entries in the eve.json file:
+**1. Use the cat command to display the entries in the eve.json file:**
 
-1
+```bash
 cat /var/log/suricata/eve.json
-The output returns the raw content of the file. You'll notice that there is a lot of data returned that is not easy to understand in this format.
+```
+The output returns the raw content of the file. There is a lot of data returned that is not easy to understand in this format.
 
-2. Use the jq command to display the entries in an improved format:
+**2. Use the jq command to display the entries in an improved format:**
 
-1
+```bash
 jq . /var/log/suricata/eve.json | less
-Note: You can use the lowercase f and b keys to move forward or backward through the output. Also, if you enter a command incorrectly and it fails to return to the command-line prompt, you can press CTRL+C to stop the process and force the shell to return to the command-line prompt.
+```
+*Note:* Use the lowercase f and b keys to move forward or backward through the output. Enter a command incorrectly and it fails to return to the command-line prompt, Press CTRL+C to stop the process and force the shell to return to the command-line prompt.
 
-3. Press Q to exit the less command and to return to the command-line prompt.
+**3. Press Q to exit the less command and to return to the command-line prompt.**
 
-Note how much easier it is to read the output now as opposed to the cat command output.
+*Note:* The jq tool is very useful for processing JSON data, however, a full explanation of its capabilities is outside of the scope of this lab. It is easier to read the output now as opposed to the cat command output.
 
-Note: The jq tool is very useful for processing JSON data, however, a full explanation of its capabilities is outside of the scope of this lab.
+The value of the severity property for the first alert returned by the jq command is **3**.
 
-What is the value of the severity property for the first alert returned by the jq command?
+**4. Use the jq command to extract specific event data from the eve.json file:**
 
-Answer: The value of the severity property for the first alert is 3.
-
-4. Use the jq command to extract specific event data from the eve.json file:
-
-1
+```bash
 jq -c "[.timestamp,.flow_id,.alert.signature,.proto,.dest_ip]" /var/log/suricata/eve.json
-Note: The jq command above extracts the fields specified in the list in the square brackets from the JSON payload. The fields selected are the timestamp (.timestamp), the flow id (.flow_id), the alert signature or msg (.alert.signature), the protocol (.proto), and the destination IP address (.dest_ip).
+```
 
-What is the destination IP address listed for the last event in the 'eve.json' file?
+*Note:* The jq command above extracts the fields specified in the list in the square brackets from the JSON payload. The fields selected are the timestamp (.timestamp), the flow id (.flow_id), the alert signature or msg (.alert.signature), the protocol (.proto), and the destination IP address (.dest_ip).
 
-Answer: The destination IP address is 142.250.1.102.
-
-What is the alert signature for the first alert entry in the 'eve.json' file?
-
-Answer: The first event in the eve.json file has "GET on WIRE" as the alert signature.
+- The destination IP address listed for the last event in the 'eve.json' file, is 142.250.1.102.
+The alert signature for the first alert entry in the 'eve.json' file has "GET on WIRE".
 
 The following is an example of the output of the command above. The flow_id is the long numeric field highlighted in orange in each row returned.
 
-12
+```bash
 ["2022-11-23T12:38:34.624866+0000",14500150016149,"GET on wire","TCP","142.250.1.139"]
 ["2022-11-23T12:38:58.958203+0000",1647223379236084,"GET on wire","TCP","142.250.1.102"]
-5. Use the jq command to display all event logs related to a specific flow_id from the eve.json file. The flow_id value is a 16-digit number and will vary for each of the log entries. Replace X with any of the flow_id values returned by the previous query:
+```
 
-1
+**5. Use the jq command to display all event logs related to a specific flow_id from the eve.json file.**
+
+The flow_id value is a 16-digit number and will vary for each of the log entries. Replace `X` with any of the flow_id values returned by the previous query:
+
+```bash
 jq "select(.flow_id==X)" /var/log/suricata/eve.json
-Note: A network flow refers to a sequence of packets between a source and destination that share common characteristics such as IP addresses, protocols, and more. In cybersecurity, network traffic flows help analysts understand the behavior of network traffic to identify and analyze threats. Suricata assigns a unique flow_id to each network flow. All logs from a network flow share the same flow_id. This makes the flow_id field a useful field for correlating network traffic that belongs to the same network flows.
+```
+
+*Note:* A network flow refers to a sequence of packets between a source and destination that share common characteristics such as IP addresses, protocols, and more. 
+
+In cybersecurity, network traffic flows help analysts understand the behavior of network traffic to identify and analyze threats. Suricata assigns a unique flow_id to each network flow. All logs from a network flow share the same flow_id. This makes the flow_id field a useful field for correlating network traffic that belongs to the same network flows.
 
