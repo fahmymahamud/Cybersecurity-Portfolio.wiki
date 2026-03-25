@@ -315,7 +315,10 @@ In cybersecurity, network traffic flows help analysts understand the behavior of
 
 ## Summary
 
-The document provides an overview of exploring Suricata, a network intrusion detection and prevention system. It explains the purpose of Suricata, how rules (or signatures) are structured, and the process of creating and testing custom rules. The lab workflow involves examining a custom rule, running Suricata against sample traffic, and analyzing the generated logs (`fast.log` and `eve.json`). Task 1 focuses on understanding rule composition, Task 2 on triggering rules and verifying alerts, and Task 3 on examining detailed JSON logs for deeper analysis.
+This page provides an overview of exploring Suricata, a network intrusion detection and prevention system. It explains the purpose of Suricata, how rules (or signatures) are structured, and the process of creating and testing custom rules. The lab workflow involves examining a custom rule, running Suricata against sample traffic, and analyzing the generated logs (`fast.log` and `eve.json`).
+- Task 1 focuses on understanding rule composition 
+- Task 2 on triggering rules and verifying alerts 
+- Task 3 on examining detailed JSON logs for deeper analysis.
 
 ---
 
