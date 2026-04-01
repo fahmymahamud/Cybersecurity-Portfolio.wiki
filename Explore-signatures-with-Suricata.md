@@ -1,5 +1,3 @@
-# Activity Overview : Explore signatures with Suricata
-
 # Suricata Exploration Notes
 
 ## Purpose of this README
