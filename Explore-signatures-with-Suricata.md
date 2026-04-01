@@ -1,5 +1,3 @@
-# Suricata Exploration Notes
-
 ## Purpose of this README
 - Documents tasks performed while exploring Suricata alerts and logs  
 - Includes the general process of rule creation  
