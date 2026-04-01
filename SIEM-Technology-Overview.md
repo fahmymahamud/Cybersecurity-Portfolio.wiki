@@ -1,7 +1,3 @@
-# 🛡️ SIEM Technology Overview
-
----
-
 ## 📖 What is SIEM?
 **Security Information and Event Management (SIEM)** tools collect and analyze log data from across an organization.  
 They help security teams monitor activity, detect suspicious events, and respond to incidents more effectively.
