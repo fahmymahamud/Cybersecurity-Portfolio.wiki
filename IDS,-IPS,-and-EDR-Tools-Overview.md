@@ -1,9 +1,5 @@
-# 🔍 IDS, IPS, and EDR Tools Overview
-
----
-
-## 📑 Project Overview
-This project documents three critical categories of detection and response tools used in cybersecurity: **Intrusion Detection Systems (IDS)**, **Intrusion Prevention Systems (IPS)**, and **Endpoint Detection and Response (EDR)**. The goal is to highlight their functions, differences, and importance in protecting organizational assets.
+## 📑 IDS, IPS & EDR Notes
+This readme documents three critical categories of detection and response tools used in cybersecurity: **Intrusion Detection Systems (IDS)**, **Intrusion Prevention Systems (IPS)**, and **Endpoint Detection and Response (EDR)**. The goal is to highlight their functions, differences, and importance in protecting organizational assets.
 
 ---
 
